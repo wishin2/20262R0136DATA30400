@@ -1,0 +1,2 @@
+-r requirements-ranking.txt
+# No extra packages; use the existing SageMaker PyTorch/CUDA build.
