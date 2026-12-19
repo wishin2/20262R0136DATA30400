@@ -1,0 +1,2 @@
+-r requirements-dense.txt
+# AdamW, mixed precision and checkpoints use the preinstalled PyTorch/CUDA build.
