@@ -1,0 +1,9 @@
+method,validation_recall_at_10,kaggle_public_recall_at_10,notes
+bm25,0.2185,0.22771,user-reported actual run
+pretrained_dense,0.2695,0.27444,user-reported actual run
+initial_ranker,0.4745,0.49239,two epochs
+original_fusion,0.4920,,Kaggle score not recorded
+supervised_dense,0.5510,0.56883,one epoch
+old_ranker_new_candidates,0.4765,,validation not improved; test skipped
+adapted_ranker,0.5660,0.58918,one additional epoch
+final_fusion,0.6130,0.63460,validation-selected RRF weights 0.50/0.25/0.25 k=10
