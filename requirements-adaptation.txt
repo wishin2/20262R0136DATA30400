@@ -1,0 +1,2 @@
+-r requirements-retrieval.txt
+# Existing package versions; no additional model or external dataset.
