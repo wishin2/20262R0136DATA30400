@@ -24,4 +24,4 @@ Place the downloads in `Desktop/bda-code/aws_backup_063460` and run the checked-
 
 If an individual download fails, retry only that file. Do not delete any original AWS artifact. A second backup run refuses a nonempty backup directory; select another `--output-dir` if needed.
 
-After verification, save a second private copy and provide grader-accessible artifact links in ARTIFACTS.md. AWS files under SageMaker persist across Stop/Start, but the course access window is finite. Stop the instance when finished and confirm Stopped.
+The original local backup has been verified. A second copy is available in the [Google Drive artifact folder](https://drive.google.com/drive/folders/1Kae3CXn0YgPW9fyFT43RFiH0Uj01jfvJ?usp=sharing); see ARTIFACTS.md for contents and checksum verification. The folder listing is accessible without signing in. Preserve both copies through grading. AWS files under SageMaker persist across Stop/Start, but the course access window is finite. Stop the instance when finished and confirm Stopped.

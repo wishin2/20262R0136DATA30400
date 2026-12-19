@@ -33,7 +33,7 @@ project_release/
 
 Do not publish instructor data, review text, caches, credentials or notebook outputs. This pipeline makes no external LLM API calls. The pretrained tokenizer/model is downloaded from Hugging Face and runs locally. Contriever is pinned to revision `2bd46a25019aeea091fd42d1f0fd4801675cf699`; its publisher describes unsupervised pretraining on CC-Net and Wikipedia: https://github.com/facebookresearch/contriever#pre-trained-models . No additional training dataset is used.
 
-Recorded AWS environment: Python **3.10.20**, NVIDIA **L4 24 GB**, preinstalled CUDA-enabled PyTorch in the SageMaker `pytorch` environment. Keep that PyTorch installation. The backup captures its exact installed version and library versions in `backup_manifest.json`; it must not be inferred from the earlier ambiguous version output.
+Recorded AWS environment: Python **3.10.20**, NVIDIA **L4 24 GB**, preinstalled CUDA-enabled PyTorch in the SageMaker `pytorch` environment. The verified backup records **PyTorch 2.10.0+cu128**, driver **595.112.07**, NumPy 1.26.4, SciPy 1.13.1 and Transformers 4.44.2. Keep the SageMaker PyTorch installation. Full environment metadata is in `backup_manifest.json`.
 
 ```bash
 python -m pip install -r requirements-adaptation.txt
@@ -69,7 +69,7 @@ Final CSV: **`artifacts/fusion_final/2022190302_final.csv`**. All validation use
 
 ## Restore the submitted experiment
 
-The private AWS backup consists of four ZIPs, `backup_manifest.json`, and `SHA256SUMS.txt`. See [docs/BACKUP.md](docs/BACKUP.md). Download links and integrity metadata belong in [docs/ARTIFACTS.md](docs/ARTIFACTS.md); **the links are still pending and must be filled before LMS submission**. The checkpoints are intentionally excluded from Git.
+**Download the six preserved experiment files from [Google Drive](https://drive.google.com/drive/folders/1Kae3CXn0YgPW9fyFT43RFiH0Uj01jfvJ?usp=sharing).** The folder contains four ZIPs, `backup_manifest.json`, and `SHA256SUMS.txt`. Its six-file listing was verified accessible without signing in on December 19, 2026. The local AWS downloads passed archive and per-entry SHA-256/CRC checks; verify downloaded cloud copies using the included checksums. See [artifact contents and checksums](docs/ARTIFACTS.md) and [backup/restore instructions](docs/BACKUP.md). The checkpoints are intentionally excluded from Git.
 
 Verify and extract into a new temporary directory:
 
@@ -111,8 +111,9 @@ Detailed stage guides: [dense](DENSE_GUIDE.md), [ranking](RANKING_GUIDE.md), [su
 ## Submission checklist
 
 - [x] Kaggle final result reported: 0.63460.
-- [ ] Download and verify AWS backup outside SageMaker.
-- [ ] Add working artifact download links and actual backup checksums.
-- [ ] Upload source to the required GitHub repository; verify clean-clone instructions.
+- [x] Download and verify AWS backup outside SageMaker.
+- [x] Add artifact folder link and verified backup checksums; confirm signed-out folder access.
+- [x] Upload source to the required GitHub repository.
+- [ ] Execute full real-data reproduction from a clean clone/restored checkpoints; synthetic tests and exact source comparison are complete.
 - [ ] Complete the English ACM report (at most eight pages), including framework figure, required three-method comparison and success/failure analysis.
 - [ ] Submit report PDF and GitHub URL to LMS before the deadline.
