@@ -108,7 +108,7 @@ def parser():
     p.add_argument("--ranking-data", type=Path, default=Path("artifacts/ranking_data"))
     p.add_argument("--output-dir", type=Path, default=Path("artifacts/fusion_tuned"))
     p.add_argument("--student-id", default="2022190302")
-    p.add_argument("--min-gain", type=float, default=.002, help="Minimum full-validation improvement; .002 is 0.2 percentage points")
+    p.add_argument("--min-gain", type=float, default=.002, help="Validation gain reported as meeting the target (.002 = 0.2 points); the CSV is always written")
     return p
 
 
@@ -171,12 +171,12 @@ def run(args):
         raise ValueError("Ranker baseline score does not reproduce its recorded validation metric")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     write_json(args.output_dir / "validation_search.json", trials)
-    improved = best_score > baseline + 1e-12 and best_score - baseline >= args.min_gain - 1e-12
+    meets_min_gain = best_score > baseline + 1e-12 and best_score - baseline >= args.min_gain - 1e-12
     summary = {"status": "completed", "method": "validation_tuned_rank_fusion", "config": vars(args).copy(),
                "baseline_validation_recall_at_10": baseline, "best_validation_recall_at_10": best_score,
                "validation_gain": best_score - baseline, "selected_weights": best_config,
                "trials": len(trials), "queries": len(valid_ids), "ranker_depth": depth,
-               "submission_created": improved, "kaggle_recall_at_10": None,
+               "submission_created": True, "meets_min_gain": meets_min_gain, "kaggle_recall_at_10": None,
                "selection": "Full held-out validation Recall@10; Kaggle/test labels not used. This is a tuning score, not an independent estimate.",
                "source_run_sha256": [sha256_file(folder / "run.json") for folder in folders],
                "source_code_sha256": sha256_file(Path(__file__)), "data_sha256": source_hashes}
@@ -184,23 +184,22 @@ def run(args):
     print(f"Ranker local validation: {baseline:.6f}", flush=True)
     print(f"Best fusion local validation: {best_score:.6f} (gain {best_score - baseline:+.6f})", flush=True)
     print(f"Configurations checked: {len(trials)}; selected: {best_config}", flush=True)
-    if improved:
-        selected = top_predictions(items, scores_for(items, ranks, best_config), item_ids)
-        write_predictions(args.output_dir / "validation_top10.csv", valid_ids, selected, set(item_ids), 10)
-        test_ids = candidate_query_ids(args.bm25_run / "test_candidates.csv")
-        test_lists = read_sources("test", test_ids)
-        predictions = []
-        for start in range(0, len(test_ids), 256):
-            batch_lists = [rows[start:start + 256] for rows in test_lists]
-            batch_items, batch_ranks = pack_rankings(batch_lists, item_index, depth)
-            predictions.extend(top_predictions(batch_items, scores_for(batch_items, batch_ranks, best_config), item_ids))
-        filename = f"{args.student_id}_final.csv"
-        write_predictions(args.output_dir / filename, test_ids, predictions, set(item_ids), 10)
-        summary["submission_file"] = filename
-        summary["submission_sha256"] = sha256_file(args.output_dir / filename)
-        print(f"Validated submission: {args.output_dir / filename} (not uploaded to Kaggle)", flush=True)
-    else:
-        print("No sufficient validation gain. No new submission created; keep the current ranker result.", flush=True)
+    if not meets_min_gain:
+        print(f"Warning: validation gain is below {args.min_gain}; writing the selected configuration anyway.", flush=True)
+    selected = top_predictions(items, scores_for(items, ranks, best_config), item_ids)
+    write_predictions(args.output_dir / "validation_top10.csv", valid_ids, selected, set(item_ids), 10)
+    test_ids = candidate_query_ids(args.bm25_run / "test_candidates.csv")
+    test_lists = read_sources("test", test_ids)
+    predictions = []
+    for start in range(0, len(test_ids), 256):
+        batch_lists = [rows[start:start + 256] for rows in test_lists]
+        batch_items, batch_ranks = pack_rankings(batch_lists, item_index, depth)
+        predictions.extend(top_predictions(batch_items, scores_for(batch_items, batch_ranks, best_config), item_ids))
+    filename = f"{args.student_id}_final.csv"
+    write_predictions(args.output_dir / filename, test_ids, predictions, set(item_ids), 10)
+    summary["submission_file"] = filename
+    summary["submission_sha256"] = sha256_file(args.output_dir / filename)
+    print(f"Validated submission: {args.output_dir / filename} (not uploaded to Kaggle)", flush=True)
     summary["seconds"] = time.perf_counter() - started
     write_json(args.output_dir / "run.json", summary)
     return summary

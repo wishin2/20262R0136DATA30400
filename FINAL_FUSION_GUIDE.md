@@ -4,9 +4,9 @@ Upload final_fusion_update.zip to /home/ec2-user/SageMaker and run `unzip -o fin
 
 Uses existing complete artifacts/ranker_adapted (local Recall@10 0.566, public Kaggle 0.58918), dense_supervised, bm25_baseline and ranking_adapted_data. The existing tune_fusion.py checks data fingerprints, preparation provenance, validation splits and saved candidate checksums. No new model, GPU work or external API is involved. Existing checkpoints and predictions are unchanged.
 
-The 46 predefined weighted reciprocal-rank fusion configurations include the ranker-only baseline. Sources are truncated to the actual reranked depth for the ranker. Weights are selected only with the original held-out validation labels; no test labels or Kaggle scores select weights. Reuse of the holdout makes the winning validation result a tuning score, not an independent performance estimate. A minimum 0.002 absolute validation gain is required to generate a new submission.
+The 46 predefined weighted reciprocal-rank fusion configurations include the ranker-only baseline. Sources are truncated to the actual reranked depth for the ranker. Weights are selected only with the original held-out validation labels; no test labels or Kaggle scores select weights. Reuse of the holdout makes the winning validation result a tuning score, not an independent performance estimate. The CSV of the selected configuration is always written; a gain below 0.002 only prints a warning.
 
-If submission_created is true, Step 3 independently validates artifacts/fusion_final/2022190302_final.csv: expected query order, row count and ten distinct valid product IDs. Submit manually and compare with 0.58918. Otherwise retain the existing submission. Keep artifacts/fusion_final/run.json and validation_search.json for reporting. A validation gain does not guarantee a Kaggle gain.
+Step 3 independently validates artifacts/fusion_final/2022190302_final.csv: expected query order, row count and ten distinct valid product IDs. Submit manually and compare with 0.58918. Keep artifacts/fusion_final/run.json and validation_search.json for reporting. A validation gain does not guarantee a Kaggle gain.
 
 CLI after reproducing all previous stages:
 

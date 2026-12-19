@@ -82,12 +82,13 @@ class FusionTests(unittest.TestCase):
             self.assertGreater(result["best_validation_recall_at_10"], result["baseline_validation_recall_at_10"])
             self.assertTrue((args.output_dir / "TEST_final.csv").is_file())
 
-    def test_no_improvement_keeps_existing_result_without_new_csv(self):
+    def test_no_improvement_still_writes_csv(self):
         with tempfile.TemporaryDirectory() as temporary:
             args = self.fixture(Path(temporary), "p0")
             result = run(args)
-            self.assertFalse(result["submission_created"])
-            self.assertFalse((args.output_dir / "TEST_final.csv").exists())
+            self.assertTrue(result["submission_created"])
+            self.assertFalse(result["meets_min_gain"])
+            self.assertTrue((args.output_dir / "TEST_final.csv").is_file())
 
 
 if __name__ == "__main__":

@@ -28,9 +28,9 @@ and dense use their saved candidate depths. Other candidates receive no ranker
 contribution. Ties resolve by original catalog order. Kaggle scores are not used
 to select parameters.
 
-Default minimum validation gain is 0.002 (0.2 percentage points). If the best
-configuration fails this threshold, no new submission is created and the
-existing ranker result is retained. A validation increase is a tuning result,
+Default target validation gain is 0.002 (0.2 percentage points). The CSV of the
+best configuration is always written; if the gain is below the target, a warning
+is printed and `meets_min_gain` is false in run.json. A validation increase is a tuning result,
 not an independent test estimate and does not guarantee a Kaggle increase.
 
 Equivalent command from the project directory:

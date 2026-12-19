@@ -1,4 +1,4 @@
-"""One-epoch warm-start adaptation with original text budgets and safe prediction gate."""
+"""One-epoch warm-start adaptation with original text budgets; test predictions are always produced."""
 from __future__ import annotations
 
 import argparse
@@ -74,8 +74,7 @@ def run(args, train_function=train, predict_function=predict):
     score = training["best_recall_at_10"]
     print(f"Adapted ranker validation Recall@10: {score:.6f}; strongest saved baseline: {threshold:.6f}", flush=True)
     if score <= threshold:
-        print("No validation improvement. Test prediction skipped; retain the existing dense/fusion submission.", flush=True)
-        return {"status": "skipped", "validation_recall_at_10": score, "threshold": threshold}
+        print("Warning: no validation improvement over the saved baseline; predicting test anyway.", flush=True)
     command = common + ["--checkpoint", str(args.training_dir / "best.pt"), "--output-dir", str(args.output_dir),
                          "--student-id", args.student_id, "--batch-size", str(args.inference_batch_size)]
     if args.resume:

@@ -62,8 +62,8 @@ Execution order:
 3. Original hybrid candidate preparation; two-epoch cross-encoder training and prediction.
 4. Original saved-rank fusion experiment.
 5. One-epoch supervised retriever training, prediction, and validation of the old ranker on the improved candidate pool. The unsuccessful old-ranker attempt skips expensive test prediction.
-6. New hard-negative pools; one-epoch warm-start adaptation of the original ranker and prediction, gated on validation improvement.
-7. Final saved-rank fusion, gated on a minimum 0.002 absolute validation gain.
+6. New hard-negative pools; one-epoch warm-start adaptation of the original ranker and test prediction (always run; a warning is printed if validation does not improve).
+7. Final saved-rank fusion with validation-selected weights. The final CSV is always written; a gain below 0.002 over the ranker only prints a warning.
 
 Final CSV: **`artifacts/fusion_final/2022190302_final.csv`**. All validation uses the full catalog. Exact training results can vary with PyTorch/CUDA/hardware versions; preserved run signatures and checkpoints are therefore important. The scripts preserve existing experiment folders and reject unsafe overwrites. They are not a general automatic resume driver; use each stage guide for interruption recovery.
 

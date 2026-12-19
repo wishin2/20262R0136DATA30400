@@ -110,18 +110,18 @@ batch size/settings requires a fresh --training-dir. Do not run two GPU jobs at
 once. Checkpoints are large; keep them in the SageMaker folder and retain enough
 disk space.
 
-## Step 5: gated final test prediction
+## Step 5: final test prediction
 
 ```python
 subprocess.run([sys.executable, '-u', 'run_ranker_adaptation.py', '--mode', 'predict',
     '--data-dir', '/home/ec2-user/SageMaker/project_release'], check=True)
 ```
 
-First checks the adapted model's validation Recall@10 against the strongest saved
-dense/fusion baseline (currently 0.5510). If it does not improve, it prints a skip
-message and does not run the expensive test prediction. Old results remain intact.
+First compares the adapted model's validation Recall@10 with the strongest saved
+dense/fusion baseline (currently 0.5510) and prints a warning if it does not
+improve. Test prediction always runs, so the pipeline always produces rankings.
 
-If improved, uses `artifacts/ranker_adapted_training/best.pt` to rerank the new
+It uses `artifacts/ranker_adapted_training/best.pt` to rerank the new
 100-candidate test lists. Runtime should be comparable to the prior estimated
 100-candidate job: budget around 80-100 minutes based on the measured 42-minute
 50-candidate run, subject to current GPU speed. This is additional to training
@@ -131,7 +131,7 @@ interrupted prediction with the same mode=predict command plus --resume.
 Final CSV: `artifacts/ranker_adapted/2022190302_final.csv`.
 Kaggle description: `Warm-start ranker adaptation on supervised retrieval hard negatives`.
 Validate/download the file, then record the actual public score separately from
-local validation. No new CSV is produced if the validation gate fails.
+local validation.
 
 ## Status checks and reproduction
 

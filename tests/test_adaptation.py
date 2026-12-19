@@ -218,13 +218,13 @@ class AdaptationTests(unittest.TestCase):
                 "--training-dir", str(training), "--new-dense-run", str(dense), "--fusion-run", str(root / "none"),
                 "--output-dir", str(root / "predictions")])
             calls = []
-            skipped = run(args, predict_function=lambda options: calls.append(options))
-            self.assertEqual(skipped["status"], "skipped")
-            self.assertFalse(calls)
+            # Below the saved baseline: still predicts, so the pipeline always yields test rankings.
+            run(args, predict_function=lambda options: calls.append(options))
+            self.assertEqual(len(calls), 1)
             record["best_recall_at_10"] = .60
             write_json(training / "run.json", record)
             run(args, predict_function=lambda options: calls.append(options))
-            self.assertEqual(len(calls), 1)
+            self.assertEqual(len(calls), 2)
             self.assertEqual(calls[0].checkpoint, training / "best.pt")
             self.assertEqual(calls[0].ranking_data, prepared)
 
