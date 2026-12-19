@@ -11,7 +11,7 @@ Final solution: supervised Contriever retrieval, hard-negative cross-encoder ran
 | BM25 | 0.2185 | 0.22771 |
 | Pretrained Contriever dense retrieval | 0.2695 | 0.27444 |
 | Initial fine-tuned cross-encoder ranker | 0.4745 | 0.49239 |
-| Original rank fusion (CPU) | 0.4920 | Not recorded |
+| Original rank fusion (CPU) | 0.4920 | 0.50760 |
 | Supervised Contriever retrieval | 0.5510 | 0.56883 |
 | Old ranker on the new candidate pool | 0.4765 | Not submitted |
 | One-epoch adapted ranker | 0.5660 | 0.58918 |

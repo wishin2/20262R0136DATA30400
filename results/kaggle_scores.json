@@ -1,0 +1,14 @@
+{
+  "source": "User-provided Kaggle submissions screenshot",
+  "verified_date_kst": "2026-12-19",
+  "all_seven_submissions_status": "Complete",
+  "public_recall_at_10": {
+    "bm25": 0.22771,
+    "pretrained_dense": 0.27444,
+    "initial_ranker": 0.49239,
+    "original_fusion": 0.5076,
+    "supervised_dense": 0.56883,
+    "adapted_ranker": 0.58918,
+    "final_fusion": 0.6346
+  }
+}

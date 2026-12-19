@@ -30,3 +30,6 @@ aws_backup*/
 *.npz
 *.npy
 *.csv.part
+
+# Local report sources can contain privacy-restricted review-word evidence.
+report/
