@@ -53,7 +53,7 @@ PYTHON_BIN=python \
 bash reproduce_final.sh
 ```
 
-`DATA_DIR` is the only machine-specific input path. Shell scripts change into the repository automatically. The default pretrained cache is `/home/ec2-user/SageMaker/hf`; on another host use the Python stage commands and their `--hf-cache` option with a writable directory. This course pipeline targets SageMaker. It does not install packages, upload to Kaggle, or stop AWS automatically.
+`DATA_DIR` is the only machine-specific input path. Shell scripts change into the repository automatically. The pretrained-model cache is chosen automatically: `$HF_CACHE_DIR` if set, otherwise `/home/ec2-user/SageMaker/hf` on SageMaker, otherwise `artifacts/hf` inside the repository. No path edits are needed on another host; set `HF_CACHE_DIR=/writable/path` only to use a different cache. This course pipeline was run on SageMaker. It does not install packages, upload to Kaggle, or stop AWS automatically.
 
 Execution order:
 
@@ -107,13 +107,3 @@ python validate_submission.py \
 - Final RRF uses rankings only, with deterministic catalog-order tie breaking. All reported Kaggle values are public scores; hidden labels are never used.
 
 Detailed stage guides: [dense](DENSE_GUIDE.md), [ranking](RANKING_GUIDE.md), [supervised retrieval](RETRIEVAL_FINETUNE_GUIDE.md), [ranker adaptation](RANKER_ADAPTATION_GUIDE.md), [final fusion](FINAL_FUSION_GUIDE.md).
-
-## Submission checklist
-
-- [x] Kaggle final result reported: 0.63460.
-- [x] Download and verify AWS backup outside SageMaker.
-- [x] Add artifact folder link and verified backup checksums; confirm signed-out folder access.
-- [x] Upload source to the required GitHub repository.
-- [ ] Execute full real-data reproduction from a clean clone/restored checkpoints; synthetic tests and exact source comparison are complete.
-- [ ] Complete the English ACM report (at most eight pages), including framework figure, required three-method comparison and success/failure analysis.
-- [ ] Submit report PDF and GitHub URL to LMS before the deadline.
