@@ -22,6 +22,17 @@ DENSE_VERSION = 1
 DEFAULT_MODEL = "facebook/contriever"
 DEFAULT_REVISION = "2bd46a25019aeea091fd42d1f0fd4801675cf699"
 MODEL_SOURCE = "https://github.com/facebookresearch/contriever#pre-trained-models"
+SAGEMAKER_HF_CACHE = Path("/home/ec2-user/SageMaker/hf")
+
+
+def default_hf_cache() -> Path:
+    """Writable Hugging Face cache: $HF_CACHE_DIR, else the SageMaker path, else artifacts/hf."""
+    configured = os.environ.get("HF_CACHE_DIR")
+    if configured:
+        return Path(configured)
+    if SAGEMAKER_HF_CACHE.parent.is_dir():
+        return SAGEMAKER_HF_CACHE
+    return Path(__file__).resolve().parent.parent / "artifacts" / "hf"
 
 
 def normalize_vectors(vectors: np.ndarray) -> np.ndarray:

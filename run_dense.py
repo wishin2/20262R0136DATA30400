@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 
 from src.data import load_project_data, select_queries, sha256_file, write_json
+from src.dense import default_hf_cache
 from src.dense import (DEFAULT_MODEL, DEFAULT_REVISION, DENSE_VERSION, MODEL_SOURCE,
                        TextEncoder, cached_embeddings, search_dense, timed_progress, verified_split)
 from src.evaluation import recall_at_k, write_predictions
@@ -24,7 +25,7 @@ def parser():
     result.add_argument("--output-dir", type=Path, required=True)
     result.add_argument("--split-file", type=Path, help="Use artifacts/bm25_baseline/split.json for an identical comparison")
     result.add_argument("--cache-dir", type=Path, default=Path("artifacts/dense_cache"))
-    result.add_argument("--hf-cache", type=Path, default=Path("/home/ec2-user/SageMaker/hf"))
+    result.add_argument("--hf-cache", type=Path, default=default_hf_cache())
     result.add_argument("--student-id")
     result.add_argument("--model-name", default=DEFAULT_MODEL)
     result.add_argument("--revision", default=DEFAULT_REVISION)

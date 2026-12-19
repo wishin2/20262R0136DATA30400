@@ -5,6 +5,7 @@ import argparse
 from pathlib import Path
 
 from src.data import read_json, sha256_file
+from src.dense import default_hf_cache
 from train_ranker import parser as training_parser, train
 from predict_ranker import parser as prediction_parser, predict
 
@@ -21,7 +22,7 @@ def parser():
     p.add_argument("--token-cache", type=Path, default=Path("artifacts/ranker_tokens"))
     p.add_argument("--new-dense-run", type=Path, default=Path("artifacts/dense_supervised"))
     p.add_argument("--fusion-run", type=Path, default=Path("artifacts/fusion_tuned"))
-    p.add_argument("--hf-cache", type=Path, default=Path("/home/ec2-user/SageMaker/hf"))
+    p.add_argument("--hf-cache", type=Path, default=default_hf_cache())
     p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--inference-batch-size", type=int, default=32)
     p.add_argument("--gradient-accumulation", type=int, default=4)

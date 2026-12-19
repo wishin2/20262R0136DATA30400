@@ -14,6 +14,7 @@ import torch.nn.functional as F
 
 from src.cross_encoder import CrossEncoder, mixed_precision, rerank
 from src.data import load_project_data, read_json, select_queries, sha256_file, write_json
+from src.dense import default_hf_cache
 from src.dense import configure_local_hf, timed_progress, verified_split
 from src.evaluation import recall_at_k, write_predictions
 from src.ranking import (RANKING_VERSION, TokenStore, load_checkpoint, read_candidates,
@@ -27,7 +28,7 @@ def parser():
     p.add_argument("--ranking-data", type=Path, default=Path("artifacts/ranking_data"))
     p.add_argument("--output-dir", type=Path, default=Path("artifacts/ranker_training"))
     p.add_argument("--token-cache", type=Path, default=Path("artifacts/ranker_tokens"))
-    p.add_argument("--hf-cache", type=Path, default=Path("/home/ec2-user/SageMaker/hf"))
+    p.add_argument("--hf-cache", type=Path, default=default_hf_cache())
     p.add_argument("--epochs", type=int, default=2)
     p.add_argument("--batch-size", type=int, default=4, help="Query groups per batch; each group contains five pairs by default")
     p.add_argument("--gradient-accumulation", type=int, default=4)

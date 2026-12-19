@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from src.data import read_json, sha256_file, write_json
+from src.dense import default_hf_cache
 from src.bm25 import BM25Index
 from src.dense import cached_embeddings, search_dense, timed_progress
 from src.dual_encoder import DualEncoder, encode_records
@@ -30,7 +31,7 @@ def parser():
     p.add_argument("--retriever-checkpoint", type=Path, default=Path("artifacts/retriever_training/best.pt"))
     p.add_argument("--token-cache", type=Path, default=Path("artifacts/retriever_tokens"))
     p.add_argument("--embedding-cache", type=Path, default=Path("artifacts/supervised_dense_cache"))
-    p.add_argument("--hf-cache", type=Path, default=Path("/home/ec2-user/SageMaker/hf"))
+    p.add_argument("--hf-cache", type=Path, default=default_hf_cache())
     p.add_argument("--output-dir", type=Path, default=Path("artifacts/ranking_adapted_data"))
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--device", choices=("cuda", "cpu"), default="cuda")

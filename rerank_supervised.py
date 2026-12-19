@@ -8,6 +8,7 @@ import torch
 
 from src.cross_encoder import CrossEncoder, rerank
 from src.data import load_project_data, read_json, select_queries, sha256_file, write_json
+from src.dense import default_hf_cache
 from src.dense import timed_progress
 from src.evaluation import check_rankings, recall_at_k, write_predictions
 from src.ranking import TokenStore, load_checkpoint, read_candidates
@@ -40,7 +41,7 @@ def parser():
     p.add_argument("--checkpoint", type=Path, default=Path("artifacts/ranker_training/best.pt"))
     p.add_argument("--token-cache", type=Path, default=Path("artifacts/ranker_tokens"))
     p.add_argument("--output-dir", type=Path, default=Path("artifacts/rerank_supervised"))
-    p.add_argument("--hf-cache", type=Path, default=Path("/home/ec2-user/SageMaker/hf"))
+    p.add_argument("--hf-cache", type=Path, default=default_hf_cache())
     p.add_argument("--candidate-k", type=int, default=100)
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--device", choices=("cuda", "cpu"), default="cuda")

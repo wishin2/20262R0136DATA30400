@@ -13,6 +13,7 @@ import torch
 
 from src.cross_encoder import mixed_precision
 from src.data import read_json, sha256_file, write_json
+from src.dense import default_hf_cache
 from src.dense import cached_embeddings, search_dense, timed_progress
 from src.dual_encoder import DualEncoder, contrastive_loss, encode_records, single_inputs
 from src.evaluation import recall_at_k, write_predictions
@@ -30,7 +31,7 @@ def parser():
     p.add_argument("--checkpoint", type=Path, default=Path("artifacts/retriever_training/best.pt"))
     p.add_argument("--token-cache", type=Path, default=Path("artifacts/retriever_tokens"))
     p.add_argument("--embedding-cache", type=Path, default=Path("artifacts/supervised_dense_cache"))
-    p.add_argument("--hf-cache", type=Path, default=Path("/home/ec2-user/SageMaker/hf"))
+    p.add_argument("--hf-cache", type=Path, default=default_hf_cache())
     p.add_argument("--epochs", type=int, default=1)
     p.add_argument("--batch-size", type=int, default=32, help="Queries per training batch")
     p.add_argument("--encoder-chunk", type=int, default=16)

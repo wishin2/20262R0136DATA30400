@@ -10,6 +10,7 @@ import numpy as np
 
 from src.bm25 import BM25Index
 from src.data import load_project_data, read_json, select_queries, sha256_file, write_json
+from src.dense import default_hf_cache
 from src.dense import TextEncoder, cached_embeddings, search_dense, timed_progress, verified_split
 from src.evaluation import recall_at_k, write_predictions
 from src.ranking import RANKING_VERSION, fuse_candidates, read_candidates
@@ -23,7 +24,7 @@ def parser():
     p.add_argument("--dense-run", type=Path, default=Path("artifacts/dense_baseline"))
     p.add_argument("--bm25-index", type=Path, default=Path("artifacts/bm25_index"))
     p.add_argument("--dense-cache", type=Path, default=Path("artifacts/dense_cache"))
-    p.add_argument("--hf-cache", type=Path, default=Path("/home/ec2-user/SageMaker/hf"))
+    p.add_argument("--hf-cache", type=Path, default=default_hf_cache())
     p.add_argument("--output-dir", type=Path, default=Path("artifacts/ranking_data"))
     p.add_argument("--student-id", default="2022190302")
     p.add_argument("--candidate-k", type=int, default=100)
