@@ -1,0 +1,7 @@
+-r requirements.txt
+transformers==4.44.2
+huggingface-hub==0.24.7
+tokenizers==0.19.1
+safetensors==0.4.5
+# Use the preinstalled SageMaker conda_pytorch PyTorch/CUDA build.
+# Do not replace it with a CPU-only torch wheel.
